@@ -1,0 +1,26 @@
+@startuml
+
+
+class View	 {
+}
+
+class Controller {
+}
+
+class Page {
+}
+
+class PersistenceContext{
+}
+
+class Entity {
+}
+
+Page --> PersistenceContext 
+Page --> Controller
+Page --> View
+View --> Controller
+Controller --> Entity
+PersistenceContext --> Entity
+
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+
+title Reload Sequence
+
+Client -> Handler: request reload
+activate Handler
+
+Handler -> View: apply values
+activate View
+Handler -> View: raise events
+View -> Controller: invoke controller methods
+Handler <-- View
+deactivate View
+
+Handler -> Handler: render view
+
+Client <-- Handler
+deactivate Handler
+@enduml

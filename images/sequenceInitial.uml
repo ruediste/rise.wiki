@@ -1,0 +1,43 @@
+@startuml
+
+title Page Initialization Sequence 
+
+Client -> Handler: request action method
+activate Handler
+
+create Transaction
+Handler -> Transaction: begin
+
+create PersistenceContext
+Handler -> PersistenceContext: create
+
+create Page
+Handler -> Page: create
+
+create Controller
+Handler -> Controller: create
+Handler -> Controller: invoke action method
+activate Controller
+Handler <-- Controller
+deactivate Controller
+note right: load data
+
+create View
+Handler -> View: initialize
+activate View
+Handler <-- View
+note right
+	build component tree
+	read data from controller
+end note
+deactivate View
+
+Handler -> Handler: render view
+
+Handler -> Transaction: rollback
+deactivate Transaction
+
+Client <-- Handler
+deactivate Handler
+
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+
+class base	 {
+  attachedProperties
+  configuration
+  logging
+  utility
+}
+
+class core {
+  actionPath
+  controllerInfo
+  html
+  http
+  persistence
+  requestProcessing
+}
+core --> base
+
+class MVC {
+  view
+  controller
+  requestProcessing
+}
+MVC --> core
+
+class MvcWeb {
+}
+MvcWeb --> MVC
+
+class Component {
+  components
+  componentTemplate
+  pageScope
+  requestProcessing
+}
+Component --> core
+
+class ComponentWeb {
+}
+ComponentWeb --> Component
+
+class RIA {
+}
+RIA --> core
+
+class RiaWeb {
+}
+RiaWeb --> RIA
+	
+@enduml

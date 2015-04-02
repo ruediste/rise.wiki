@@ -1,0 +1,11 @@
+@startuml
+
+(*) --> "Client" 
+"Client" --> artefact
+
+object artefact{
+hello
+world
+}
+	
+@enduml

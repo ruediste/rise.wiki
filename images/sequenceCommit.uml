@@ -1,0 +1,29 @@
+@startuml
+
+title Commit Sequence  
+
+' Participant Client
+
+Client -> Handler: request reload
+activate Handler
+
+Handler -> View: apply values
+activate View
+Handler -> View: raise events
+View -> Controller: invoke controller methods
+activate Controller
+Controller -> Transaction: begin
+activate Transaction
+Controller -> PersistenceContext: flush
+Controller -> Transaction: commit
+deactivate Transaction
+View <-- Controller
+deactivate Controller
+Handler <-- View
+deactivate View
+
+Handler -> Handler: render view
+
+Client <-- Handler
+deactivate Handler
+@enduml
