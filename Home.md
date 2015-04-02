@@ -1,4 +1,3 @@
-
 # Web Framework
 
 The LAF is a framework supporting different client-server paradigms and different 
@@ -24,20 +23,15 @@ to load more data and to perform modifications.
 
 Each of these paradigms has some strenghts and weaknesses:
 
------------------------------------------------------
-                               MVC         Component            Rich client
-------                         ---         ---------            -----------
-Security                                                        -
 
-Complex User Interactions      -                                +
+                              | MVC        | Component           | Rich client
+------                        | ---        | ---------           | -----------
+Security                      |            |                     | -
+Complex User Interactions     | -          |                     | +
+Simple User Interactions      | +          |                     |
+Persistence Integration       |            |                     | -
+Scalability                   |            | -                   |
 
-Simple User Interactions       +
-
-Persistence Integration                                         -
-
-Scalability                                -
-
------------------------------------------------------
 
 The MVC paradigm is great to render complex pages with little user interaction.
 Complex user interactions are hard to implement. Especially form validation
