@@ -14,6 +14,8 @@ To determine the class space of a class, the class itself, followed by containin
 When a modification of a class in the dynamic space is detected, all classes of the dynamic space are reloaded and the dynamic part of the application is restarted.
 
 ### Efficient Classpath Scanning
-Many features of a convenient framework rely on classpath scanning. To allow for a quick restart of the dynamic part of an application, LAF uses information caches located in the permanent space. These caches observe the file system and keep themselves up to date using the FilesystemChangeNotifier.
+Many features of a convenient framework rely on classpath scanning. To allow for a quick restart of the dynamic part of an application, LAF uses information caches located in the permanent space. These caches observe the file system and keep themselves up to date using the `FilesystemChangeNotifier`.
 
-After a restart, the dynamic part can use the information in the caches to start quickly. 
+After a restart, the dynamic part can use the information in the caches to start quickly.
+
+In addition, the `ClassChangeNotifier` parses classes using ASM and notifies the caches about updates to classes.
