@@ -1,7 +1,12 @@
-.PHONY: all clean
+.PHONY: all clean plantuml
 
-all:
-	java -jar plantuml.jar -o gen images/*.uml
+all: plantuml
 
 clean: 
-	rm -rf images/gen/
+	find -type f -path './plantuml/*' -name '*.png' -delete
+
+plantuml: $(patsubst %.uml,%.png, $(shell find -type f -path './plantuml/*' -name '*.uml'))
+
+
+%.png: %.uml
+	java -jar plantuml.jar $<
