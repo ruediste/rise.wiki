@@ -1,0 +1,27 @@
+@startuml
+
+class RequestParser	 {
+  parse(HttpRequest request): RequestParseResult
+}
+
+class RequestParseResult {
+  handle(): void
+}
+
+RequestParser .> RequestParseResult : creates
+
+class PathInfoIndexRequestParser {
+}
+RequestParser <|-- PathInfoIndexRequestParser 
+
+class PathInfoIndex {
+
+}
+
+PathInfoIndexRequestParser -> PathInfoIndex
+
+class PrefixRequestParser{
+  parse(prefix: String, request: HttpRequest): RequestParseResult
+}
+PathInfoIndex -> "*" PrefixRequestParser
+@enduml

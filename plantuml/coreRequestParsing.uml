@@ -1,0 +1,30 @@
+@startuml
+
+class DefaultConfiguration{
+}
+
+class RequestParser	 {
+  parse(HttpRequest request): RequestParseResult
+}
+
+DefaultConfiguration --> "*" RequestParser: requestParsers
+
+class RequestParseResult {
+  handle(): void
+}
+
+RequestParser .> RequestParseResult : creates
+
+class PathInfoIndexRequestParser {
+}
+RequestParser <|-- PathInfoIndexRequestParser 
+
+class PathInfoIndex {
+}
+
+DefaultConfiguration --> "1" PathInfoIndex
+
+PathInfoIndexRequestParser -> PathInfoIndex
+
+PathInfoIndex --> "*" RequestParser
+@enduml
