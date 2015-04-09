@@ -1,6 +1,26 @@
 # Core Module
 The core module contains infrastructure which is common between the different paradigms.
 
+## Front Servlet
+The front servlet handles all requests for the application and dispatches them to the right controller. In addition, it takes care of reloading the `ApplicationInstance` when classes of the application have been modified (see [[Class Reloading|ClassReloading]]).
+
+Each application has to provide a subclass of `FrontServletBase` and register it with the container. By overriding `initImpl()` the framework can be customized.
+
+## Initialization
+Application is performed in the following steps
+
+1. the `FrontServlet` is initialized
+1. `initImpl()` is invoked and needs to set up Salta for the application
+1. `initImpl()` can tweak the configuration
+1. the initializers are executed
+1. the `ApplicationInstance` is created or reloaded
+1. `ApplicationInstnce.initImpl()` sets up Salta for the application instance
+1. the application instance configuration can be tweaked
+1. the initializers are executed
+1. the application is ready
+
+The initializer classes are registered in the modules for later execution. Each initializer class is instantiated and invoked only once.
+
 ## Request Parsing
 The core module provides the entry point to the request parsing. The provided infrastructure
 allows the integration of different framework paradigms, without showing the paradigm used in the URL.
