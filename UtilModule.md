@@ -1,5 +1,5 @@
-# Base Component
-The Base modules contain basic infrastructure, which is not even very web
+# Util Module
+The Util modules contain basic infrastructure, which is not even very web
 framework specific.
 
 ## Module System

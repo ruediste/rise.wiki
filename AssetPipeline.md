@@ -1,15 +1,21 @@
 _how web resources (.css, .js, images) are handled_
-# Web Resources
+# Asset Pipeline
 
-Web pages contain various resouces such as style sheets, scripts and images. Usually, they come from different sources in individual files. During development, the most convenient way of handling them is to store them on disk as is and to reference them from the web page individually.
+Web pages contain various assets such as style sheets, scripts and images. Usually, they come from different sources in individual files. During development, the most convenient way of handling them is to store them on disk as is and to reference them from the web page individually.
 
-However, this leads to a problem when the page goes life. The browser has to request each file separately, paying the network round trip time for every file. In addition, the resources often contain unneeded content such as comments and formatting characters. In addition, resources are often cached which leads to problems when the resources are changed.
+However, this leads to a problem when the page goes life. The browser has to request each file separately, paying the network round trip time for every file. In addition, the resources often contain unneeded content such as comments and formatting characters. In addition, assets are often cached which leads to problems when they are changed.
 
 These issues can be solved by
 
-* combining multiple resources of the same type
-* minimizing the resources
-* hashing the resources and including the hash in the file name
+* combining multiple assets of the same type
+* minimizing the assets
+* hashing the assets and including the hash in the file name
 
 LAF contains the necessary infrastructure to perform these tasks, providing both good developer experience and optimal production performance.
+
+## Asset Bundles
+The assets served by an application are statically referenced by `AssetBundles`. They declare which assets are to be loaded and how they are to be served, depending on the project stage (development or production). Finally, they are made available via an `AssetOutput`. The utility functions in the view accept such asset outputs and generate the corresponding html referencing the assets.
+
+## Asset Request Handler
+Requests to asssets are handled by the asset request handler.
 

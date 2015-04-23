@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * [[Modules]]
-  * [[BaseModule]]
+  * [[UtilModule]]
   * [[CoreModule]]
   * [[MvcModule]]
   * [[ComponentModule]]
