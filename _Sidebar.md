@@ -4,5 +4,6 @@
   * [[CoreModule]]
   * [[MvcModule]]
   * [[ComponentModule]]
+* [[Application Structure | ApplicationStructure]]
 * [[Asset Pipeline|AssetPipeline]]
 * [[Class Reloading | ClassReloading]]
