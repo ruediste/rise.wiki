@@ -16,6 +16,20 @@ LAF contains the necessary infrastructure to perform these tasks, providing both
 ## Asset Bundles
 The assets served by an application are statically referenced by `AssetBundles`. They declare which assets are to be loaded and how they are to be served, depending on the project stage (development or production). Finally, they are made available via an `AssetOutput`. The utility functions in the view accept such asset outputs and generate the corresponding html referencing the assets.
 
+## Asset Sources
+Assets are served from the classpath. This enables easy integration with build systems. They are referenced from the `AssetBundles` using the `paths()` function. The function takes any number of asset paths as strings. Depending on how the assets are used, there are multiple places to put them:
+
+ * if the path starts with a `/`, the path is absolute, based on the root of the classpath
+ * if the path starts with a `./`, the path is interpreted relative to the package the asset bundle is located in
+ * if the path startign with a `.`, the full name of the bundle class is prepended to the path.
+ * otherwise, the asset path is interpreted relative to the asset base path configured in `AssetPipelineConfiguration#assetBasePath`. By default, this is `/assets/`.
+
+For example, within the asset bundle `sample.MyBundle`
+ * `/foo.css` references `/foo.css`
+ * `./foo.css` references `/sample/foo.css`
+ * `.-foo.css` references `/sample/MyBundle-foo.css`
+ * `foo.css` references `/assets/foo.css`
+
 ## Asset Request Handler
 Requests to asssets are handled by the asset request handler.
 
