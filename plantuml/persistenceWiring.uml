@@ -1,0 +1,68 @@
+@startuml
+
+object TransactionManager {
+  commit()
+  rollback()
+}
+
+
+object "Alice:EntityManagerFactory" as alice {
+persistenceUnit = June
+}
+
+object "AliceDS:DelegatingDataSource" as aliceDS {
+}
+alice --> aliceDS
+
+object "AliceSer:BtmDataSource" as aliceSer {
+isolationLevel =  Serializable
+}
+aliceDS --> aliceSer
+
+object "AliceRR:BtmDataSource" as aliceRR{
+isolationLevel = RepeatableRead
+}
+aliceDS --> aliceRR
+
+object "Max:DataBase" as max {
+}
+aliceSer --> max
+aliceRR --> max
+
+
+
+object "Bob:EntityManagerFactory" as bob {
+persistenceUnit = August
+}
+
+object "BobDS:DelegatingDataSource" as bobDS{
+}
+bob --> bobDS
+
+object "BobSer:BtmDataSource" as bobSer{
+isolationLevel =  Serializable
+}
+bobDS --> bobSer
+
+object "BobRR:BtmDataSource" as bobRR{
+isolationLevel = RepeatableRead
+}
+bobDS --> bobRR
+
+object "Max:DataBase" as max {
+}
+bobSer --> max
+bobRR --> max
+
+
+TransactionManager -> aliceSer
+TransactionManager -> aliceRR
+TransactionManager -> bobSer
+TransactionManager -> bobRR
+
+object TransactionProperties {
+  setIsolationLevel()
+}
+
+TransactionProperties --> TransactionManager
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+
+class Service	 {
+}
+
+class EntityManagerCreationRule {
+}
+
+Service .> EntityManagerCreationRule : dependency injection	
+
+class PersistenceUnitRegistry  <<Singleton>> {
+  + createEntityManager(qualifier)
+}
+
+EntityManagerCreationRule --> EntityManagerHolder
+
+class PersistenceUnitEntry{
+	qualifier: Class<?>
+	factory: EntityManagerFactory 
+}
+
+PersistenceUnitRegistry --> "*" PersistenceUnitEntry
+
+class EntityManagerProxy {
+	qualifier: Class<?>
+}
+
+Service --> EntityManagerProxy
+EntityManagerCreationRule ..> EntityManagerProxy : creates
+
+class EntityManagerHolder <<Singleton>> {
+	current: ThreadLocal<EntityManagerSet>
+	- getOrCreateCurrentEntityManagerSet(): EntityManagerSet
+	+ getEntityManager(qualifier): EntityManager
+	+ pushEntityManagerSet()
+	+ popEntityManagerSet()
+}
+EntityManagerProxy -> EntityManagerHolder
+EntityManagerHolder -> PersistenceUnitRegistry
+
+class EntityManagerSet{
+	+ getEntityManager(qualifier)
+	+ setEntityManager(qualifier)
+	+ flush()
+	+ close()
+}
+EntityManagerHolder --> "*" EntityManagerSet : per thread
+
+class EntityManagerEntry {
+  qualifier: Class<?>
+  em: EntityManager
+}
+EntityManagerSet --> "*" EntityManagerEntry
+@enduml
