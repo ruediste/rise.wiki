@@ -1,6 +1,6 @@
 # Web Framework
 
-The LAF is a framework supporting different client-server paradigms and different 
+Rise is a framework supporting different client-server paradigms and different 
 client side technologies.
 
 
