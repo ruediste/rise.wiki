@@ -24,9 +24,7 @@ class MVC {
 }
 MVC --> core
 
-class MvcWeb {
-}
-MvcWeb --> MVC
+
 
 class Component {
   components
@@ -36,16 +34,12 @@ class Component {
 }
 Component --> core
 
-class ComponentWeb {
-}
-ComponentWeb --> Component
+
 
 class RIA {
 }
 RIA --> core
 
-class RiaWeb {
-}
-RiaWeb --> RIA
+
 	
 @enduml

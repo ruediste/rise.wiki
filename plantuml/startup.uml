@@ -1,0 +1,14 @@
+@startuml
+
+(*) --> "ServletContainer"
+(*) --> "StandaloneRiseApplication"
+"ServletContainer" --> "FrontServlet"
+
+"StandaloneRiseApplication" --> "Jetty"
+"Jetty" --> "FrontServlet"
+
+"FrontServlet" --> "RestartableApplication"
+
+
+	
+@enduml

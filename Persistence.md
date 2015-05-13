@@ -14,3 +14,10 @@ The following diagram shows how EntityManagers are handled:
 ![](plantuml/entityManagerResolution.png)
 
 EnitiyManagers are injected into Services, Controllers, Repositories or other objects. The `EntityManagerCreationRule` creates an EntityManager proxy which knows the qualifier it was injected with. The `EntityManagerHolder` manages an `EntityManagerSet` per thread. When a proxy requests the entity manager, the manager set of the thread is checked if a corresponding entity manager is already present. If not, it is created using the `PersistenceUnitRegistry`. During startup, the `EntityManagerFactories` are registered with the `PersistenceUnitRegistry`.
+
+## Attaching `EntityManager`s to Objects
+It is possible to attach an `EntityManagerSet` to an instance, simply by annotating the class with `@OwnEntityManagers`. Using [[AOP]], the current entity manager set is always set to the entity managers of the instance during method invocations. This is especially useful to allow component subcontrollers to manage their persistence.
+
+## Metamodel Generation
+TODO: The annotation processor has to be declared in the maven build. In addition, `m2e-apt` has to be installed from the eclipse marketplace. [[guide|https://immutables.github.io/apt.html]] If this does not help,
+configure anntation processor manually in eclipse.
