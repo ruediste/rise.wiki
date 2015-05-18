@@ -3,7 +3,7 @@ _how persistence works in LAF_
 # Persistence
 Persistence is deeply integrated into the LAF framework. It uses JPA and JTA to provide a simple programming model. Transactions and EnitityManagers are mostly controlled by the framework, with some help of the controllers.
 
-LAF supports the use of multiple databases using multiple `PersistenceUnit`s within a single application. Every combination of a persistence unit and a `DataSource` is identified by a qualifier. Transactions are managed via a standalone JTA implementation (Bitronix). The database isolation level can be chosen per transaction. The following diagram shows how the the components are wired together:
+LAF supports the use of multiple databases using multiple `PersistenceUnit`s within a single application. The combination of a persistence unit and a `DataSource` is called `DataBaseLink` and is identified by a qualifier annotation. Transactions are managed via a standalone JTA implementation (Bitronix). The database isolation level can be chosen per transaction. The following diagram shows how the the components are wired together:
 
 ![](plantuml/persistenceWiring.png)
 
