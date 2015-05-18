@@ -1,0 +1,27 @@
+@startuml
+
+class DataBaseLinkRegistry{
+  initializeDataSources()
+}
+
+class DataBaseLink{
+  qualifier
+  dataSource: DataSource
+  initialize()
+}
+DataBaseLinkRegistry -> "*" DataBaseLink
+
+class DataSourceFactory{
+  createDataSource(isolationLevel, qualifier)
+}
+DataBaseLink --> DataSourceFactory
+
+class PersistenceUnitManager {
+  open(validate)
+  close()
+  getDataSource()
+  generateSchema()
+}
+DataBaseLink --> PersistenceUnitManager
+
+@enduml

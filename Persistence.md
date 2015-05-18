@@ -5,18 +5,19 @@ Persistence is deeply integrated into the LAF framework. It uses JPA and JTA to 
 
 LAF supports the use of multiple databases using multiple `PersistenceUnit`s within a single application. The combination of a persistence unit and a `DataSource` is called `DataBaseLink` and is identified by a qualifier annotation. Transactions are managed via a standalone JTA implementation (Bitronix). The database isolation level can be chosen per transaction. The following diagram shows how the the components are wired together:
 
-![](plantuml/persistenceWiring.png)
+![](plantuml/persistence/persistenceWiring.png)
 
-There are two persistence units June and August, served by the `PersistenceUnitManager`s Bob and Alice. Each PUM has its own `DataSources` using the same database Max. It would be easy to switch one of the PUMs to a different database. 
+In this example there are two persistence units June and August, served by the `PersistenceUnitManager`s Bob and Alice. Each PUM has its own `DataSources` using the same database Max. It would be easy to switch one of the PUMs to a different database. 
 
-Database links are registered in the non-restartable part of the application. 
+Database links are registered in the non-restartable part of the application and initialized during startup. 
 
-![](plantuml/dbLinkRegistry.png)
+![](plantuml/persistence/dataBaseLinkRegistry.png)
 
+Each DB link has a `DataSourceFactory` to create the datasources of the required isolation levels. They are combined in a `IsolationLevelDataSourceRouter` and used for the `EntityManagerFactories` created by the `PersistenceUnitManager`. The `PersistenceUnitManagers` are opened and closed with each application restart. This allows to pick up modified entity classes.
 
 The following diagram shows how EntityManagers are handled:
 
-![](plantuml/entityManagerResolution.png)
+![](plantuml/persistence/entityManagerResolution.png)
 
 EnitiyManagers are injected into Services, Controllers, Repositories or other objects. The `EntityManagerCreationRule` creates an EntityManager proxy which knows the qualifier it was injected with. The `EntityManagerHolder` manages an `EntityManagerSet` per thread. When a proxy requests the entity manager, the manager set of the thread is checked if a corresponding entity manager is already present. If not, it is created using the `PersistenceUnitRegistry`. During startup, the `EntityManagerFactories` are registered with the `PersistenceUnitRegistry`.
 
@@ -34,6 +35,8 @@ For development, relying on automatic schema generation provides maximal flexibi
 
 The underlying DB can be an embedded H2 DB or a MySQL DB. Using an embedded DB reduces the administration overhead. Getting started with development can be as easy as checking out the project, importing it into eclipse and running the main class. 
 
-The database can be reloaded from the debug menu and from the error screen.
+The database can be reloaded from the debug menu and from the error screen. During application startup, the schema is not validated.
 
-For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. As an additional safeguard, the JPA schema mode is switched to `validate`. The DB reload functionality is disabled.
+For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. As an additional safeguard, the JPA schema mode is switched to `validate` when opening the `PersistenceUnitManagers`. This causes the application startup to fail when the DB does not match the expected schema.
+
+The DB reload functionality is disabled to avoid accidential wipe out's of the production DB.

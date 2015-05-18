@@ -6,7 +6,16 @@ object TransactionManager {
 }
 
 
-object "Alice:EntityManagerFactory" as alice {
+object TransactionProperties {
+  setIsolationLevel()
+}
+
+object "Max:DataBase" as max {
+}
+
+package "DBLink Alice" #Snow {
+
+object "Alice:PersistenceUnitManager" as alice {
 persistenceUnit = June
 }
 
@@ -24,14 +33,14 @@ isolationLevel = RepeatableRead
 }
 aliceDS --> aliceRR
 
-object "Max:DataBase" as max {
-}
 aliceSer --> max
 aliceRR --> max
 
+}
 
+package "DBLink Bob" #Snow {
 
-object "Bob:EntityManagerFactory" as bob {
+object "Bob:PersistenceUnitManager" as bob {
 persistenceUnit = August
 }
 
@@ -49,20 +58,14 @@ isolationLevel = RepeatableRead
 }
 bobDS --> bobRR
 
-object "Max:DataBase" as max {
-}
 bobSer --> max
 bobRR --> max
-
+}
 
 TransactionManager -> aliceSer
 TransactionManager -> aliceRR
 TransactionManager -> bobSer
 TransactionManager -> bobRR
-
-object TransactionProperties {
-  setIsolationLevel()
-}
 
 TransactionProperties --> TransactionManager
 @enduml
