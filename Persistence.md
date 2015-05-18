@@ -21,3 +21,14 @@ It is possible to attach an `EntityManagerSet` to an instance, simply by annotat
 ## Metamodel Generation
 TODO: The annotation processor has to be declared in the maven build. In addition, `m2e-apt` has to be installed from the eclipse marketplace. [[guide|https://immutables.github.io/apt.html]] If this does not help,
 configure anntation processor manually in eclipse.
+
+## DB Schema Management
+RISE proposes to use a combination of the JPA schema generation feature and [Flyway](http://flywaydb.org/).
+
+For development, relying on automatic schema generation provides maximal flexibility. Schema changes are as easy as modifying the JPA entities and regenerating the schema. Test data is kept in the form of `TestDataFactories`. These factories consist of executable java code which creates and persists the test data entities. This enables automatic refactoring and correctness checks by the compiler.
+
+The underlying DB can be an embedded H2 DB or a MySQL DB. Using an embedded DB reduces the administration overhead. Getting started with development can be as easy as checking out the project, importing it into eclipse and running the main class. 
+
+The database can be reloaded from the debug menu and from the error screen.
+
+For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. As an additional safeguard, the JPA schema mode is switched to `validate`. The DB reload functionality is disabled.
