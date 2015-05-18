@@ -7,7 +7,7 @@ LAF supports the use of multiple databases using multiple `PersistenceUnit`s wit
 
 ![](plantuml/persistenceWiring.png)
 
-There are two persistence units June and August, served by the `EntityManagerFactories` Bob and Alice. Each EMF has its own `DataSources` using the same database Max. It would be easy to switch one of the EMFs to a different database. 
+There are two persistence units June and August, served by the `PersistenceUnitManager`s Bob and Alice. Each PUM has its own `DataSources` using the same database Max. It would be easy to switch one of the PUMs to a different database. 
 
 The following diagram shows how EntityManagers are handled:
 
