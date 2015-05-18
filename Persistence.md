@@ -25,8 +25,8 @@ EnitiyManagers are injected into Services, Controllers, Repositories or other ob
 It is possible to attach an `EntityManagerSet` to an instance, simply by annotating the class with `@OwnEntityManagers`. Using [[AOP]], the current entity manager set is always set to the entity managers of the instance during method invocations. This is especially useful to allow component subcontrollers to manage their persistence.
 
 ## Metamodel Generation
-TODO: The annotation processor has to be declared in the maven build. In addition, `m2e-apt` has to be installed from the eclipse marketplace. [[guide|https://immutables.github.io/apt.html]] If this does not help,
-configure anntation processor manually in eclipse.
+TODO: The annotation processor has to be declared in the maven build. In addition, `m2e-apt` has to be installed from the Eclipse marketplace. [[guide|https://immutables.github.io/apt.html]] If this does not help,
+configure anntation processor manually in Eclipse.
 
 ## DB Schema Management
 RISE proposes to use a combination of the JPA schema generation feature and [Flyway](http://flywaydb.org/).
@@ -39,4 +39,4 @@ The database can be reloaded from the debug menu and from the error screen. Duri
 
 For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. As an additional safeguard, the JPA schema mode is switched to `validate` when opening the `PersistenceUnitManagers`. This causes the application startup to fail when the DB does not match the expected schema.
 
-The DB reload functionality is disabled to avoid accidential wipe out's of the production DB.
+The DB reload functionality is disabled to avoid accidential wipe outs of the production DB.
