@@ -9,6 +9,11 @@ LAF supports the use of multiple databases using multiple `PersistenceUnit`s wit
 
 There are two persistence units June and August, served by the `PersistenceUnitManager`s Bob and Alice. Each PUM has its own `DataSources` using the same database Max. It would be easy to switch one of the PUMs to a different database. 
 
+Database links are registered in the non-restartable part of the application. 
+
+![](plantuml/dbLinkRegistry.png)
+
+
 The following diagram shows how EntityManagers are handled:
 
 ![](plantuml/entityManagerResolution.png)
