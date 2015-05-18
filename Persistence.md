@@ -37,6 +37,4 @@ The underlying DB can be an embedded H2 DB or a MySQL DB. Using an embedded DB r
 
 The database can be reloaded from the debug menu and from the error screen. During application startup, the schema is not validated.
 
-For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. As an additional safeguard, the JPA schema mode is switched to `validate` when opening the `PersistenceUnitManagers`. This causes the application startup to fail when the DB does not match the expected schema.
-
-The DB reload functionality is disabled to avoid accidential wipe outs of the production DB.
+For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. The DB reload functionality is disabled to avoid accidential wipe outs of the production DB.
