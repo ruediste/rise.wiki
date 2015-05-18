@@ -17,7 +17,7 @@ Reloadable classes are loaded by a separate classloader, which is thrown away be
 
 A Rise application is started either by using the `StandaloneRiseApplication` or by deploying the application as a WAR archive into a container. The `StandaloneRiseApplication` starts a Jetty servlet container, which in turn starts the front servlet.
 
-The `FrontServlet` starts the permanent part of the application, followed by the restartable part.
+The `FrontServlet` starts the non-restartable part of the application, followed by the restartable part.
 
 ## Efficient Classpath Scanning
 Many features of a convenient framework rely on classpath scanning. To allow for a quick restart of the restartable part of an application, Rise uses indexes located in the permanent space. These caches observe the file system and keep themselves up to date using the `FilesystemChangeNotifier`.
