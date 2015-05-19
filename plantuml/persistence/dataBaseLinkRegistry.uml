@@ -6,22 +6,31 @@ class DataBaseLinkRegistry{
 
 class DataBaseLink{
   qualifier
-  dataSource: DataSource
-  initialize()
+  close()
 }
 DataBaseLinkRegistry -> "*" DataBaseLink
+
 
 class DataSourceFactory{
   createDataSource(isolationLevel, qualifier)
 }
-DataBaseLink --> DataSourceFactory
+DataBaseLink --> DataSourceManager
 
 class PersistenceUnitManager {
-  open(validate)
-  close()
-  getDataSource()
+  getEntityManagerFactory()
   generateSchema()
+  close()
 }
 DataBaseLink --> PersistenceUnitManager
 
+class DataSourceManager {
+  dataSource
+  getDataSource()
+  close()
+}
+PersistenceUnitManager --> DataSourceManager
+DataSourceManager --> DataSourceFactory
+
+note right of PersistenceUnitManager: "lazily initialized" 
+note right of DataSourceManager: "lazily initialized" 
 @enduml
