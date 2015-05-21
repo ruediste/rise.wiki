@@ -8,6 +8,7 @@
 * [[Application Structure | ApplicationStructure]]
 * [[Asset Pipeline|AssetPipeline]]
 * [[Class Reloading | ClassReloading]]
+* [[Error Handling | ErrorHandling]]
 * [[Persistence]]
 * [[AOP]]
 * [[CRUD]]
