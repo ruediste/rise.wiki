@@ -37,4 +37,13 @@ The underlying DB can be an embedded H2 DB or a MySQL DB. Using an embedded DB r
 
 The database can be reloaded from the debug menu and from the error screen. During application startup, the schema is not validated.
 
-For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. The DB reload functionality is disabled to avoid accidential wipe outs of the production DB.
+For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. This has to be triggered by the application startup logic through an `Initializer`. This allows to find the right point where enough is initialized for the migrators (think of Java migrators) and where the non-migrated DB does not yet cause any problems (due to initial loading of stuff).
+
+    @Inject
+    DataBaseLinkRegistry registry;
+    ...
+    registry.runSchemaMigrations();
+
+The different links can also be migrated individually.
+
+The DB reload functionality is disabled to avoid accidential wipe outs of the production DB.
