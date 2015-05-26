@@ -35,7 +35,7 @@ For development, relying on automatic schema generation provides maximal flexibi
 
 The underlying DB can be an embedded H2 DB or a MySQL DB. Using an embedded DB reduces the administration overhead. Getting started with development can be as easy as checking out the project, importing it into eclipse and running the main class. 
 
-The database can be reloaded from the debug menu and from the error screen. During application startup, the schema is not validated.
+The database can be reloaded from the [[Stage Ribbon | Moving-to-Production#stage-ribbon]] and from the [[error screen | ErrorHandling]]. During application startup, the schema is not validated.
 
 For testing and production, Flyway scripts need to be created. During startup, the DB schema version is checked and migrated if necessary. This has to be triggered by the application startup logic through an `Initializer`. This allows to find the right point where enough is initialized for the migrators (think of Java migrators) and where the non-migrated DB does not yet cause any problems (due to initial loading of stuff).
 
