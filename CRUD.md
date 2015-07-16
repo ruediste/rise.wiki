@@ -8,13 +8,18 @@ In addition, the CRUD feature can be used for prototyping. It is designed to all
 
 The CRUD UI covers the following core functionality
   * **Browse:** Browsing and searching through all instances of a certain type. The instances can be viewed, edited and deleted. New instances can be created. Certain actions can be triggered directly per instance.
-  * **Display:** Show all properties of an instance. Allow in-place editing for certain types (at least text fields). Related instances can be displayed. If desired, the browser of the instance type can be opened, or the instance can be edited. Certain actions can be triggered.
+  * **Display:** Show all properties of an instance. Allow in-place editing for certain types (at least text fields). Related instances can be displayed. The browser of the instance type can be opened. The instance can be edited. Certain actions can be triggered.
   * **Edit:** Edit an instance, allowing modification of all available properties. Some properties can be read only. toOne relationships can be edited using a combo box or a picker. toMany relation ships are represented using a table.
 
 To support above functionality additional facilities are present:
-  * pick: Display all instances of a certain type, optionally pre-filtered with a fixed filter. Instances can be picked and are returned to the caller. Used for relation ship editing.
-  * identify: Display sufficient information to identify an instance. 
-  * identify-table: Used to display referenced instances in a table.
+  * **pick:** Display all instances of a certain type. Instances can be picked and are returned to the caller. Used for relation ship editing. This is very similar to the browser, only the available actions are diferent.
+  * **identify:** Display sufficient information to identify an instance. This is used to display toOne relationships.
+  * identify-table: Used to display referenced instances in a table. Return the columns to be displayed. Used to display toMany relationships.
+
+The necessary information to provide above functionality is placed in the entity classes:
+ * **@CrudIdentifying**: Mark a property as identifying. It is shown in 'identify' and 'identify-table'. Also implies '@CrudColumn'.
+ * **@CrudColumn**: Property is shown as column in the browser and can be filtered and sorted.
+ * **@CrudReadOnly**: Property cannot be edited.
 
 The following list describes the core abstractions:
 
