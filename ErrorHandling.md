@@ -21,3 +21,8 @@ If an error occurs during startup of the non-restartable application, the except
 
 # Request Handling Error Architecture
 For request handling errors, the normal framework infrastructure is used to show the error, starting with a `StringActionInvocation`. If an error occurs during the error handling, the startup error handler is used.
+
+# Stack Trace Filtering
+Often stack traces contain many stack frames from framework code. These stack traces distract from the application code. This is avoided by a `StackTraceFilter`, which is configured in the non restartable configuration. By default, the filter will filter stack frames which are not part of the base package of the application. If more than three filtered stack frames appear in a row, the first and the last one will be kept. The rest of the frames will be replaced with a single frame, stating how many frames are omissed.
+
+By default, this filter is only set in development mode.
