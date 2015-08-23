@@ -1,0 +1,40 @@
+@startuml
+
+class BindingUtil {
+	createViewProxy()
+}
+
+BindingUtil ..> ViewProxy
+
+class ViewProxy{
+}
+
+
+class BindingGroup {
+  createModelProxy()
+}
+
+BindingGroup ..> ModelProxy
+class ModelProxy {
+}
+
+
+class BindingExpressionExecutionLogManager {
+  getCurrentBindingInformation()
+  collectBindingInformation(Runnable)
+}
+
+class BindingExpressionExecutionLog {
+  involvedBindingGroup
+  modelPath
+  viewPath
+  transformer
+}
+
+BindingUtil ..> BindingExpressionExecutionLogManager
+BindingGroup ..> BindingExpressionExecutionLogManager
+BindingExpressionExecutionLogManager --> "0..1" BindingExpressionExecutionLog
+ViewProxy ..> BindingExpressionExecutionLog: "log invoked methods"
+ModelProxy ..> BindingExpressionExecutionLog: "log invoked methods"
+
+@enduml
