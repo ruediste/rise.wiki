@@ -1,8 +1,8 @@
-RISE uses Spring Security [Spring Security](http://projects.spring.io/spring-security/) for authentication and for integration with security related systems (LDAP, OAuth). Using this data, an authorization framework based on concepts from [Attribute-based Access Control](https://en.wikipedia.org/wiki/Attribute-based_access_control).
+RISE comes with it's own Authentication and Authorization framework. The authentication framework is conceptually similar to Spring. The Authorization framework is based on concepts from [Attribute-based Access Control](https://en.wikipedia.org/wiki/Attribute-based_access_control).
 
 The core concept is the `AuthorizationRequest` which consists of 
 
-* subject: the entity (user, system, etc) requesting access. Called principal in some frameworks
+* principal: identifies the entity (user, system, etc) requesting access
 * operation: typically combines a resource and an action
 * environment: can optionally provide additional information
 
@@ -21,6 +21,6 @@ Depending on your application various other operations can make sense.
 
 For the environment, there will typically be a single class.
 
-The `AuthenticationManager` allows the registration of a single `AuthenticationStrategy` per combination of subject, operation and environment class. 
+The `AuthenticationManager` allows the registration of a single `AuthenticationStrategy` per combination of principal, operation and environment class. 
 
 With the help of the `AuthenticationStrategies` you can directly model the security aspects of your application. The `User` should represent a user of your system. Model it's role, his work place. Using this information, you can determine what the user is allowed to do.
