@@ -1,7 +1,18 @@
-RISE comes with it's own Authentication and Authorization framework. 
+_how authorization works in RISE_
+
+RISE comes with it's own Authentication and Authorization framework. For details, see JavaDocs.
 
 # Authentication
-The authentication framework is conceptually similar to Spring. The current principal can be obtained from the `AuthenticationHolder`
+Authentication is performed by the `AuthenticationManager` based on `AuthenticationRequest`s. The application has to provide an `AuthenticationProvider`:
+
+    RestartableApplication{
+      @Inject
+      DefaultAuthenticationManager defaultAuthenticationManager;
+      
+      void startImpl(...) {
+        Salta.createInjector({...}).injectMembers(this);
+        ...
+        defaultAuthenticationManager.add
 
 # Authorization
 The core of mechanism is to use the `AuthenticationHolder` to access the current principal and to determine if the underlying subject is authorized to perform an operation. These checks can be placed where they fit best (controller, service, repository, entity, ...).

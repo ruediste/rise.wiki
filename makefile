@@ -1,6 +1,8 @@
-.PHONY: all clean plantuml cleanHistory
+.PHONY: all clean plantuml umlet cleanHistory
 
-all: plantuml
+UMLET_JAR=~/Umlet/umlet.jar
+
+all: plantuml umlet
 
 clean: 
 	find -type f -path './plantuml/*' -name '*.png' -delete
@@ -11,6 +13,13 @@ cleanHistory:
 	--prune-empty --tag-name-filter cat -- --all
 
 plantuml: $(patsubst %.uml,%.png, $(shell find -type f -path './plantuml/*' -name '*.uml'))
+umlet: $(patsubst %.uxf,%.png, $(shell find -type f -name '*.uxf'))
+
 
 %.png: %.uml
 	java -jar plantuml.jar $<
+	
+%.png: %.uxf
+	mkdir -p $(dir $@)
+	java -jar $(UMLET_JAR) -action=convert -format=png -filename='$<' -output='$(basename $@)'
+	

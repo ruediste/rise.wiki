@@ -1,4 +1,3 @@
-
 # Component Paradigm Component
 In the component paradigm, the client requests a page using an action method of a component controller. First a fresh page is created, the requested controller is instantiated and associated with the page. After executing the action method a view is instantiated. During it's initialization, the view constructs the components it is composed of. Then the view is registered with the page and the render result of the view is sent back to the client.
 
@@ -31,3 +30,8 @@ When a view is initialized, it constructs a component tree. The components repre
 
 ## Data Binding
 Data binding is used to move data between the domain objects and the view components. Properties are bound together in a typesafe manner using lambda expressions. For details see **BindingModule**.
+
+## Reload Data
+When a reload is triggered, the state of all components has to be included in the request. First, JQuery's `.serializeArray()` method is used. This captures the values of all form input elements. Then each element is checked for the presence of a `data-rise-send` attribute. The value of the attribute is a space separated list of attribute names which should be sent. 
+
+If such an attribute is found, the number of the component is taken from the `data-rise-component-nr` attribute. Then All `data-<xxx>` attributes specified by `data-rise-send` are added to the request array. For each attribute, key is build using the component number and the the attribute name.
