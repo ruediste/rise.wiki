@@ -35,7 +35,7 @@ Authorization is performed by the `AuthorizationPerformer` which has to be regis
 
 The authorization performer receives the set of rights which are requested and the optional `AuthenticationSuccess`, providing access to the principal and the way the principal was authenticated. The authorization performer has to return an appropriate `AuthorizationResult`.
 
-## Annotation Based Authorization
+## Annotation Based Authorization Specification
 Required rights can be specified using annotations. First create an enum representing your rights:
 
     public enum Rights { MODIFY_DOCUMENT, UPLOAD_DOCUMENT, MANAGE_USERS ... }
@@ -50,11 +50,14 @@ Then create an annotation with the @`MetaRequiresRight`-annotation:
 
 Now you can place this annotation on any method. The authorization will be checked on every invocation.
 
-The core of mechanism is to use the `AuthenticationHolder` to access the current principal and to determine if the underlying subject is authorized to perform an operation. These checks can be placed where they fit best (controller, service, repository, entity, ...).
+The right which will be passed to the authorization performer will be an instance of `RequiresRightAnnotationRight`.
 
-In addition RISE provides the following functionality:
+## Programmatic Authorization Checking
+To determine if the current principal (or a specified one) has certain authorizations, use the methods of the `AuthorizationManager`. In addition, you can simply throw an `AuthorizationException` with appropriate `AuthorizationFailures` to indicate a missing authorization. 
 
 ## Authorization Introspection
-In many cases it is necessary to determine if the current principal is authorized to execute a method without executing the code of the method. This requires to separate the authorization code from the rest.
+In many cases it is necessary to determine if the current principal is authorized to execute a method without executing the code of the method. This requires to isolate the authorization code. This is achieved by performing authorization at the very beginning of a method and wrapping it in a call to `Authz.doAuthChecks()`.
+
+
 
 ## Permissions
