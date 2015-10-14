@@ -15,6 +15,41 @@ Authentication is performed by the `AuthenticationManager` based on `Authenticat
         defaultAuthenticationManager.add
 
 # Authorization
+Authorization is performed by the `AuthorizationPerformer` which has to be registered with the `AuthorizationManager`:
+
+    RestartableApplication{
+      @Inject
+      AuthorizationManager authorizationManager;
+      
+      void startImpl(...) {
+        Salta.createInjector({...}).injectMembers(this);
+        ...
+        authorizationManager.setAuthorizationPerformer((
+                        Set<? extends Right> rights,
+                        Optional<AuthenticationSuccess> authentication) -> {
+                    ....
+        });
+        ...
+      }
+    }
+
+The authorization performer receives the set of rights which are requested and the optional `AuthenticationSuccess`, providing access to the principal and the way the principal was authenticated. The authorization performer has to return an appropriate `AuthorizationResult`.
+
+## Annotation Based Authorization
+Required rights can be specified using annotations. First create an enum representing your rights:
+
+    public enum Rights { MODIFY_DOCUMENT, UPLOAD_DOCUMENT, MANAGE_USERS ... }
+
+Then create an annotation with the @`MetaRequiresRight`-annotation:
+
+    @MetaRequiresRight
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface RequiresRight {
+        Right[] value();
+    }
+
+Now you can place this annotation on any method. The authorization will be checked on every invocation.
+
 The core of mechanism is to use the `AuthenticationHolder` to access the current principal and to determine if the underlying subject is authorized to perform an operation. These checks can be placed where they fit best (controller, service, repository, entity, ...).
 
 In addition RISE provides the following functionality:
