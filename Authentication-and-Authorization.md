@@ -1,6 +1,11 @@
-_how authorization works in RISE_
+_how security works in RISE_
 
-RISE comes with it's own Authentication and Authorization framework. For details, see JavaDocs.
+RISE comes with it's own Authentication and Authorization framework. For architectural details, see JavaDocs.
+Security is typically very application specific. Therefore RISE is less opinionated in this area than in others. 
+
+A user or external system is represented by a `Principal`. This is just a marker interface, intended to be implemented by the application. Throughout your application, a certain right is required by the current principal. `Right` again is a marker interface, provide any representation which suits your application. 
+
+We strongly believe that you should model your rights as lowest level, atomic permissions and add a role layer, again application specific, over it. Right authorization checking will be sprinkled all over your code. Experience shows that roles can quickly change in an organization, while the rights are tightly tied to your application logic. Separating roles and rights will make it easier for your software to follow the role changes. This is also the reason why you should not check for roles in your code.
 
 # Authentication
 Authentication is performed by the `AuthenticationManager` based on `AuthenticationRequest`s. The application has to provide an `AuthenticationProvider`:
@@ -12,7 +17,30 @@ Authentication is performed by the `AuthenticationManager` based on `Authenticat
       void startImpl(...) {
         Salta.createInjector({...}).injectMembers(this);
         ...
-        defaultAuthenticationManager.add
+        defaultAuthenticationManager.addProvider(
+          new InMemoryAuthenticationProvider<Principal>()
+          .with("admin", "pass", null)
+        );
+        ...
+      }
+    }
+
+The `AuthenticationProvider` interface is a simple interface intended to be implemented by the application.
+
+To show the login dialog, the application has to provide an implementation of `LoginControllerBase`: 
+
+    public class LoginController extends LoginControllerBase {
+        public static class View extends ViewComponent<LoginController> {
+            @Override
+            protected Component createComponents() {
+                return new CPage()
+                        .add(new CController(controller.getLoginSubController()));
+            }
+        }
+    }
+
+## Remember-Me
+
 
 # Authorization
 Authorization is performed by the `AuthorizationPerformer` which has to be registered with the `AuthorizationManager`:
